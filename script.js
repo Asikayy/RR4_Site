@@ -35,7 +35,7 @@ function renderPricing() {
       : "";
 
     return `
-      <div class="price-card ${plan.featured ? 'featured' : ''}">
+      <div class="price-card reveal ${plan.featured ? 'featured' : ''}">
         ${badgeHtml}
         <div>
           <div class="price-hours">Ключ на ${formatHours(plan.hours)}</div>
@@ -44,7 +44,7 @@ function renderPricing() {
             <span class="star-icon">⭐</span>
           </div>
           <div class="price-meta">
-            <span>${rate} ⭐ / час</span>
+            <span class="mono">${rate} ⭐ / час</span>
             <span class="save-tag">${save > 0 ? `Выгода ${save} ⭐` : 'Базовый тариф'}</span>
           </div>
         </div>
@@ -59,7 +59,7 @@ function renderPricing() {
 function renderModalChips() {
   const container = document.getElementById("modalChips");
   container.innerHTML = PLANS.map(plan => `
-    <button type="button" class="chip ${plan.hours === selectedHours ? 'active' : ''}" onclick="selectPlan(${plan.hours})">
+    <button type="button" class="chip mono ${plan.hours === selectedHours ? 'active' : ''}" onclick="selectPlan(${plan.hours})">
       ${plan.hours} ч · ${plan.stars} ⭐
     </button>
   `).join("");
@@ -126,7 +126,7 @@ function copyOrderText() {
     if (sellerBtn) sellerBtn.classList.add("pulse-ready");
     if (hint) {
       hint.textContent = "Текст скопирован в буфер обмена — нажмите «Перейти к продавцу в Telegram» и вставьте заявку в чат.";
-      hint.style.color = "#7dd3fc";
+      hint.style.color = "#fb923c";
     }
 
     setTimeout(() => {
@@ -172,5 +172,25 @@ function activateDemoKey() {
   setTimeout(() => setPreviewMode("active"), 250);
 }
 
+function initScrollReveal() {
+  const elements = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  elements.forEach(el => observer.observe(el));
+}
+
 renderPricing();
 updateModalSummary();
+initScrollReveal();

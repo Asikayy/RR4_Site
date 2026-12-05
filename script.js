@@ -194,3 +194,108 @@ function initScrollReveal() {
 renderPricing();
 updateModalSummary();
 initScrollReveal();
+
+/* === Video Demo Controller === */
+const DEMO_VIDEOS = {
+  spinning: {
+    src: "./assets/demo-spinning.mp4",
+    poster: "./assets/poster-spinning.jpg",
+    title: "CAPTURE · RF4_SPINNING_DEMO.MP4",
+    caption: "Спиннинг: автоматический заброс, проводка, вываживание и продажа садка"
+  },
+  pilking: {
+    src: "./assets/demo-pilking.mp4",
+    poster: "./assets/poster-pilking.jpg",
+    title: "CAPTURE · RF4_PILKING_DEMO.MP4",
+    caption: "Морской пилкинг: работа в отвес, контроль нагрузки и приём рыбы"
+  }
+};
+
+let currentDemoMode = "spinning";
+
+function safePlayDemo(video) {
+  if (!video) return;
+  const playPromise = video.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {});
+  }
+}
+
+function switchDemoMode(mode) {
+  if (!DEMO_VIDEOS[mode] || mode === currentDemoMode) return;
+  currentDemoMode = mode;
+
+  const data = DEMO_VIDEOS[mode];
+  const video = document.getElementById("demoVideo");
+  const source = document.getElementById("demoSourceMp4");
+  const titleEl = document.getElementById("demoWindowTitle");
+  const captionEl = document.getElementById("demoCaption");
+
+  document.querySelectorAll(".demo-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.demo === mode);
+  });
+
+  if (titleEl) titleEl.textContent = data.title;
+  if (captionEl) captionEl.textContent = data.caption;
+
+  if (video && source) {
+    video.classList.add("is-switching");
+    setTimeout(() => {
+      video.poster = data.poster;
+      source.src = data.src;
+      video.load();
+      safePlayDemo(video);
+      video.classList.remove("is-switching");
+    }, 220);
+  }
+}
+
+function toggleDemoMute() {
+  const video = document.getElementById("demoVideo");
+  const btn = document.getElementById("demoMuteBtn");
+  const iconMuted = document.getElementById("iconMuted");
+  const iconUnmuted = document.getElementById("iconUnmuted");
+  if (!video) return;
+
+  video.muted = !video.muted;
+  if (iconMuted) iconMuted.style.display = video.muted ? "block" : "none";
+  if (iconUnmuted) iconUnmuted.style.display = video.muted ? "none" : "block";
+  if (btn) btn.title = video.muted ? "Включить звук" : "Выключить звук";
+}
+
+function toggleDemoFullscreen() {
+  const video = document.getElementById("demoVideo");
+  if (!video) return;
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+  }
+}
+
+function initDemoVideoObserver() {
+  const video = document.getElementById("demoVideo");
+  if (!video) return;
+
+  if (!("IntersectionObserver" in window)) {
+    safePlayDemo(video);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        safePlayDemo(video);
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  observer.observe(video);
+}
+
+initDemoVideoObserver();

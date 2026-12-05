@@ -25,6 +25,7 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#demo">Демо работы</a>
         <a href="#safety">Безопасность</a>
         <a href="#features">Возможности</a>
         <a href="#how">Как начать</a>
@@ -177,6 +178,109 @@
             <div class="hotkey-item">
               <span>Экстренный стоп</span>
               <kbd class="mono">F10</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Demo Section -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="demo-head reveal">
+          <div class="section-head" style="margin-bottom: 0;">
+            <span class="section-kicker mono">LIVE FOOTAGE</span>
+            <h2>Автопилот в действии</h2>
+            <p>Реальная запись работы скрипта в игре: от заброса и проводки до вываживания и отправки улова в садок.</p>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Режимы демонстрации">
+            <button type="button" class="demo-tab active" data-demo="spinning" onclick="switchDemoMode('spinning')">
+              Спиннинг · Автопродажа
+            </button>
+            <button type="button" class="demo-tab" data-demo="pilking" onclick="switchDemoMode('pilking')">
+              Морской пилкинг
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-topbar">
+            <div class="app-brand">
+              <span class="app-led pulse-dot"></span>
+              <span class="app-title mono" id="demoWindowTitle">CAPTURE · RF4_SPINNING_DEMO.MP4</span>
+            </div>
+            <div class="demo-topbar-right">
+              <span class="demo-res mono">1920×1080 · 30 FPS</span>
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-viewport" id="demoViewport">
+            <video
+              id="demoVideo"
+              class="demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="./assets/poster-spinning.jpg"
+            >
+              <source id="demoSourceMp4" src="./assets/demo-spinning.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+
+            <div class="demo-overlay-top">
+              <span class="demo-live-badge mono">
+                <span class="demo-live-dot"></span>
+                LIVE DEMO · АВТОПИЛОТ В РАБОТЕ
+              </span>
+            </div>
+
+            <div class="demo-overlay-bottom">
+              <div class="demo-caption" id="demoCaption">
+                Спиннинг: автоматический заброс, проводка, вываживание и продажа садка
+              </div>
+
+              <div class="demo-controls">
+                <button
+                  type="button"
+                  class="demo-ctrl-btn"
+                  id="demoMuteBtn"
+                  onclick="toggleDemoMute()"
+                  aria-label="Включить или выключить звук"
+                  title="Включить звук"
+                >
+                  <svg id="iconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                  <svg id="iconUnmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="demo-ctrl-btn"
+                  onclick="toggleDemoFullscreen()"
+                  aria-label="На весь экран"
+                  title="На весь экран"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
